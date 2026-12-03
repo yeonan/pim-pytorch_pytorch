@@ -1238,8 +1238,11 @@ if(ANDROID AND (NOT ANDROID_DEBUG_SYMBOLS))
 endif()
 
 if(NOT APPLE AND UNIX)
-  list(APPEND Caffe2_DEPENDENCY_LIBS dl)
+  list(APPEND Caffe2_PUBLIC_DEPENDENCY_LIBS dl)
 endif()
+
+link_directories(../../libyonsei/build)
+list(APPEND Caffe2_PUBLIC_DEPENDENCY_LIBS yonsei)
 
 # Prefix path to Caffe2 headers. If a directory containing installed Caffe2
 # headers was inadvertently added to the list of include directories, prefixing
